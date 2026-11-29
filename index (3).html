@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySphere | Your Entire Academic Life, One Smart Platform</title>
+  <meta name="description" content="StudySphere helps college students manage tasks, track CAT and FAT marks, calculate GPA and CGPA, plan exams and never miss an assignment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============ Design tokens ============ */
+    :root {
+      --black: #0b0b0c;
+      --charcoal: #1c1c1f;
+      --charcoal-2: #2a2a2e;
+      --red: #e11d2e;
+      --red-dark: #b8121f;
+      --red-muted: #fdecee;
+      --white: #ffffff;
+      --off-white: #f7f7f8;
+      --grey-100: #efeff1;
+      --grey-300: #d4d4d8;
+      --grey-500: #71717a;
+      --grey-700: #3f3f46;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.08);
+      --shadow-md: 0 8px 24px rgba(0,0,0,.08);
+      --shadow-lg: 0 24px 60px rgba(0,0,0,.18);
+      --container: 1200px;
+      --header-h: 80px;
+      --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    /* ============ Base ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      line-height: 1.15;
+      margin: 0 0 .5em;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0 0 1em; }
+    .container { width: min(100% - 48px, var(--container)); margin-inline: auto; }
+    .section { padding: 96px 0; }
+    .section--alt { background: var(--off-white); }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 44px); }
+    .section-head p { color: var(--grey-500); font-size: 18px; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+
+    /* ============ Buttons ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn--primary { background: var(--red); color: var(--white); box-shadow: 0 10px 24px rgba(225,29,46,.28); }
+    .btn--primary:hover { background: var(--red-dark); box-shadow: 0 14px 30px rgba(225,29,46,.36); }
+    .btn--secondary { background: var(--white); color: var(--black); border-color: var(--black); }
+    .btn--secondary:hover { background: var(--black); color: var(--white); }
+    .btn--small { min-height: 40px; padding: 0 18px; font-size: 14px; }
+    .btn[disabled] { opacity: .7; cursor: not-allowed; transform: none; }
+
+    /* ============ Header / Navigation ============ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: saturate(160%) blur(10px);
+      border-bottom: 1px solid var(--grey-100);
+      transition: box-shadow .25s ease;
+    }
+    .site-header.is-scrolled { box-shadow: var(--shadow-md); }
+    .nav {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-head); font-weight: 800; font-size: 20px; }
+    .logo__mark {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--black);
+      display: grid; place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .logo__mark svg { width: 18px; height: 18px; }
+    .logo span em { color: var(--red); font-style: normal; }
+    .nav__links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
+    .nav__links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--grey-700);
+      position: relative;
+      padding: 6px 0;
+      transition: color .2s ease;
+    }
+    .nav__links a::after {
+      content: "";
+      position: absolute; left: 0; bottom: 0;
+      width: 0; height: 2px;
+      background: var(--red);
+      transition: width .25s ease;
+    }
+    .nav__links a:hover, .nav__links a.is-active { color: var(--black); }
+    .nav__links a:hover::after, .nav__links a.is-active::after { width: 100%; }
+    .nav__actions { display: flex; align-items: center; gap: 16px; }
+    .nav__login { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--black); }
+    .nav__login:hover { color: var(--red); }
+    .nav__toggle {
+      display: none;
+      width: 44px; height: 44px;
+      border: 0; background: transparent; cursor: pointer;
+      border-radius: 10px;
+      align-items: center; justify-content: center;
+    }
+    .nav__toggle span, .nav__toggle span::before, .nav__toggle span::after {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      position: relative;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .nav__toggle span::before, .nav__toggle span::after { content: ""; position: absolute; left: 0; }
+    .nav__toggle span::before { top: -7px; }
+    .nav__toggle span::after { top: 7px; }
+    .nav__toggle[aria-expanded="true"] span { background: transparent; }
+    .nav__toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .nav__toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+
+    /* ============ Hero ============ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 104px;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(225,29,46,.10), transparent 40%),
+        radial-gradient(circle at 0% 100%, rgba(11,11,12,.05), transparent 45%),
+        var(--white);
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--red-muted);
+      color: var(--red-dark);
+      font-size: 13px; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero__badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: inline-block; }
+    .hero h1 { font-size: clamp(38px, 5.2vw, 62px); margin-bottom: 20px; }
+    .hero h1 .accent { color: var(--red); }
+    .hero__lead { font-size: 19px; color: var(--grey-500); max-width: 560px; margin-bottom: 36px; }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero__highlights { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; color: var(--grey-700); font-size: 14px; font-weight: 500; }
+    .hero__highlights li { list-style: none; display: flex; align-items: center; gap: 8px; }
+    .hero__highlights ul { display: flex; flex-wrap: wrap; gap: 20px; margin: 0; padding: 0; }
+    .hero__highlights svg { width: 18px; height: 18px; color: var(--red); flex: none; }
+
+    .hero__visual { position: relative; }
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--grey-100);
+      padding: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-card__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .hero-card__top strong { font-family: var(--font-head); font-size: 16px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      background: var(--grey-100); color: var(--grey-700);
+    }
+    .pill--red { background: var(--red-muted); color: var(--red-dark); }
+    .pill--dark { background: var(--black); color: var(--white); }
+    .hero-card__metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .metric {
+      background: var(--off-white);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .metric small { display: block; font-size: 12px; color: var(--grey-500); margin-bottom: 4px; }
+    .metric b { font-family: var(--font-head); font-size: 22px; }
+    .bar-row { margin-bottom: 14px; }
+    .bar-row__label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: var(--grey-700); }
+    .bar { height: 8px; background: var(--grey-100); border-radius: 999px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; border-radius: inherit; background: var(--black); transition: width 1s ease; }
+    .bar > span.is-red { background: var(--red); }
+    .floating-chip {
+      position: absolute;
+      z-index: 2;
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+    }
+    .floating-chip strong { display: block; font-family: var(--font-head); font-size: 18px; color: var(--white); }
+    .floating-chip--top { top: -18px; right: -14px; }
+    .floating-chip--bottom { bottom: -22px; left: -18px; background: var(--red); }
+    .floating-chip--bottom small { color: rgba(255,255,255,.85); }
+
+    /* ============ Features ============ */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--grey-100);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--red); transform: scaleX(0); transform-origin: left;
+      transition: transform .35s ease;
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: transparent; }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-card__icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--red-muted); color: var(--red);
+      display: grid; place-items: center;
+      margin-bottom: 22px;
+    }
+    .feature-card__icon svg { width: 26px; height: 26px; }
+    .feature-card h3 { font-size: 20px; }
+    .feature-card p { color: var(--grey-500); margin: 0 0 18px; font-size: 15px; }
+    .feature-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .feature-card li { font-size: 14px; color: var(--grey-700); display: flex; gap: 10px; align-items: flex-start; }
+    .feature-card li::before {
+      content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--red); margin-top: 8px;
+    }
+
+    /* ============ Dashboard preview ============ */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 256px 1fr;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--grey-100);
+    }
+    .sidebar {
+      background: var(--black);
+      color: var(--white);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .sidebar .logo { color: var(--white); font-size: 18px; padding: 4px 0 16px; }
+    .sidebar .logo__mark { background: var(--red); }
+    .sidebar__nav { display: grid; gap: 4px; margin-top: 12px; }
+    .sidebar__nav a {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #c9c9ce;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .sidebar__nav a svg { width: 18px; height: 18px; flex: none; }
+    .sidebar__nav a:hover { background: var(--charcoal-2); color: var(--white); }
+    .sidebar__nav a.is-active { background: var(--charcoal); color: var(--white); box-shadow: inset 3px 0 0 var(--red); }
+    .sidebar__nav .count {
+      margin-left: auto;
+      background: var(--red);
+      color: var(--white);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+    }
+    .sidebar__profile {
+      margin-top: auto;
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px;
+      background: var(--charcoal);
+      border-radius: 12px;
+    }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--red); color: var(--white);
+      display: grid; place-items: center;
+      font-family: var(--font-head); font-weight: 700;
+      flex: none;
+    }
+    .sidebar__profile strong { display: block; font-size: 14px; }
+    .sidebar__profile small { color: #a1a1aa; font-size: 12px; }
+
+    .dash-main { padding: 28px; background: var(--off-white); }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .dash-head h3 { font-size: 22px; margin: 0; }
+    .dash-head p { margin: 0; color: var(--grey-500); font-size: 14px; }
+    .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .stat-card small { color: var(--grey-500); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    .stat-card b { display: block; font-family: var(--font-head); font-size: 26px; margin: 6px 0 2px; }
+    .stat-card span { font-size: 12px; color: var(--grey-500); }
+    .dash-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+    .panel {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h4 { font-size: 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .panel h4 a { font-size: 12px; color: var(--red); font-weight: 600; }
+    .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .list li {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--off-white);
+      font-size: 14px;
+      transition: background-color .2s ease;
+    }
+    .list li:hover { background: var(--grey-100); }
+    .list li small { display: block; color: var(--grey-500); font-size: 12px; }
+    .check {
+      width: 20px; height: 20px; border-radius: 6px;
+      border: 2px solid var(--grey-300); flex: none;
+      display: grid; place-items: center;
+      cursor: pointer; background: var(--white);
+      transition: all .2s ease;
+    }
+    .check.is-done { background: var(--black); border-color: var(--black); }
+    .check.is-done::after { content: "✓"; color: var(--white); font-size: 12px; font-weight: 700; }
+    .list li.is-done span.task-title { text-decoration: line-through; color: var(--grey-500); }
+    .task-left { display: flex; align-items: center; gap: 12px; }
+
+    /* ============ Stats band ============ */
+    .stats-band { background: var(--black); color: var(--white); padding: 64px 0; }
+    .stats-band__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+    .stats-band__item {
+      padding: 28px 20px;
+      border-radius: var(--radius-md);
+      background: var(--charcoal);
+      transition: transform .25s ease, background-color .25s ease;
+    }
+    .stats-band__item:hover { transform: translateY(-4px); background: var(--charcoal-2); }
+    .stats-band__item .big {
+      font-family: var(--font-head);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--red);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .stats-band__item p { margin: 0; color: #d4d4d8; font-size: 15px; }
+
+    /* ============ Registration ============ */
+    .join { background: var(--off-white); }
+    .join__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .join__copy h2 { font-size: clamp(30px, 4vw, 44px); }
+    .join__copy p { color: var(--grey-500); font-size: 18px; }
+    .join__perks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+    .join__perks li { display: flex; gap: 12px; align-items: center; font-weight: 500; color: var(--grey-700); }
+    .join__perks svg { width: 22px; height: 22px; color: var(--red); flex: none; }
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--grey-100);
+    }
+    .form-card h3 { font-size: 22px; margin-bottom: 6px; }
+    .form-card > p { color: var(--grey-500); font-size: 15px; margin-bottom: 24px; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--black); }
+    .field input {
+      width: 100%;
+      height: 50px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--grey-300);
+      font: inherit;
+      font-size: 15px;
+      color: var(--black);
+      background: var(--white);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .field input::placeholder { color: #a1a1aa; }
+    .field input:hover { border-color: var(--grey-500); }
+    .field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px rgba(225,29,46,.14); }
+    .field input.is-invalid { border-color: var(--red); background: #fff7f7; }
+    .field .error { display: none; font-size: 13px; color: var(--red-dark); margin-top: 6px; }
+    .field.has-error .error { display: block; }
+    .form-card .btn { width: 100%; margin-top: 6px; }
+    .form-status {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .form-status.is-visible { display: block; }
+    .form-status.is-success { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+    .form-status.is-error { background: var(--red-muted); color: var(--red-dark); border: 1px solid #f9c1c6; }
+
+    /* ============ Footer ============ */
+    .site-footer { background: var(--black); color: #a1a1aa; padding: 64px 0 28px; }
+    .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
+    .site-footer .logo { color: var(--white); margin-bottom: 14px; }
+    .site-footer .logo__mark { background: var(--red); }
+    .footer__brand p { max-width: 320px; font-size: 15px; }
+    .site-footer h4 { color: var(--white); font-size: 15px; margin-bottom: 16px; }
+    .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
+    .site-footer ul a { transition: color .2s ease; }
+    .site-footer ul a:hover { color: var(--white); }
+    .footer__bottom {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--charcoal-2);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px;
+    }
+
+    /* ============ Scroll reveal ============ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 1080px) {
+      .nav__links { gap: 22px; }
+      .dash-stats { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-band__grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 960px) {
+      .nav__toggle { display: inline-flex; }
+      .nav__links {
+        position: absolute;
+        top: var(--header-h);
+        left: 0; right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--grey-100);
+        box-shadow: var(--shadow-md);
+        padding: 8px 24px 16px;
+        display: none;
+      }
+      .nav__links.is-open { display: flex; }
+      .nav__links a { display: block; padding: 14px 0; border-bottom: 1px solid var(--grey-100); }
+      .nav__links a::after { display: none; }
+      .nav__login { display: none; }
+      .hero__grid, .join__grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero { padding: 64px 0 80px; }
+      .floating-chip--top { right: 8px; }
+      .floating-chip--bottom { left: 8px; }
+      .dashboard { grid-template-columns: 1fr; }
+      .sidebar { padding: 16px; }
+      .sidebar__nav { grid-template-columns: repeat(3, 1fr); }
+      .sidebar__nav a { font-size: 13px; padding: 10px; justify-content: center; }
+      .sidebar__nav .count { display: none; }
+      .sidebar__profile { display: none; }
+      .dash-grid { grid-template-columns: 1fr; }
+      .section { padding: 72px 0; }
+    }
+    @media (max-width: 640px) {
+      :root { --header-h: 70px; }
+      .container { width: min(100% - 32px, var(--container)); }
+      .features-grid { grid-template-columns: 1fr; }
+      .dash-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .dash-main { padding: 18px; }
+      .hero-card__metrics { grid-template-columns: 1fr 1fr; }
+      .hero-card__metrics .metric:last-child { grid-column: span 2; }
+      .hero__ctas .btn { width: 100%; }
+      .stats-band__grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .stats-band__item { padding: 22px 14px; }
+      .form-card { padding: 26px 22px; }
+      .footer__grid { grid-template-columns: 1fr; }
+      .floating-chip { display: none; }
+      .sidebar__nav { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= Navigation (Figma: Header - 1. Navigation Bar) ================= -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="StudySphere home">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c3 3 3 13 0 16"/></svg>
+        </span>
+        <span>Study<em>Sphere</em></span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav__links" id="primary-nav">
+          <li><a href="#features" data-nav>Features</a></li>
+          <li><a href="#dashboard" data-nav>Dashboard</a></li>
+          <li><a href="#cgpa" data-nav>CGPA Calculator</a></li>
+          <li><a href="#exams" data-nav>Exams</a></li>
+          <li><a href="#assignments" data-nav>Assignments</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="#join" class="nav__login">Log in</a>
+        <a href="#join" class="btn btn--primary btn--small">Get Started</a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="reveal">
+          <span class="hero__badge"><i aria-hidden="true"></i>Built for college students</span>
+          <h1 id="hero-title">Your Entire Academic Life, <span class="accent">One Smart Platform.</span></h1>
+          <p class="hero__lead">Stay organized, track your academic performance, calculate your CGPA, manage examinations and never miss an assignment. Everything you need to succeed in college, all in one place.</p>
+          <div class="hero__ctas">
+            <a href="#join" class="btn btn--primary">Get Started
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#features" class="btn btn--secondary">Explore Features</a>
+          </div>
+          <ul class="hero__highlights" aria-label="Key benefits">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>CAT &amp; FAT tracking</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>GPA &amp; CGPA calculator</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Deadline reminders</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="floating-chip floating-chip--top">
+            <small>Current CGPA</small>
+            <strong>8.72</strong>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card__top">
+              <strong>Academic Overview</strong>
+              <span class="pill pill--red">Semester 5</span>
+            </div>
+            <div class="hero-card__metrics">
+              <div class="metric"><small>Pending tasks</small><b>6</b></div>
+              <div class="metric"><small>Exams ahead</small><b>3</b></div>
+              <div class="metric"><small>Assignments</small><b>2</b></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__label"><span>Data Structures</span><span>CAT 2 · 42/50</span></div>
+              <div class="bar"><span style="width:84%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__label"><span>Database Systems</span><span>Prep 68%</span></div>
+              <div class="bar"><span class="is-red" style="width:68%"></span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-row__label"><span>Discrete Mathematics</span><span>Needs focus</span></div>
+              <div class="bar"><span class="is-red" style="width:41%"></span></div>
+            </div>
+          </div>
+          <div class="floating-chip floating-chip--bottom">
+            <small>Next exam</small>
+            <strong>FAT · 6 days</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Features ================= -->
+    <section class="section section--alt" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Core features</span>
+          <h2 id="features-title">Everything you need to stay on top of college</h2>
+          <p>Six focused tools that work together, from daily to-dos to your final semester result.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/></svg>
+            </div>
+            <h3>Task Management</h3>
+            <p>Plan your academic day and keep every to-do under control.</p>
+            <ul>
+              <li>Create daily academic tasks</li>
+              <li>Organise to-do lists by subject</li>
+              <li>Set priorities and deadlines</li>
+              <li>Track completion at a glance</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg>
+            </div>
+            <h3>Academic Performance</h3>
+            <p>See how each subject is doing across every assessment.</p>
+            <ul>
+              <li>Track CAT 1 and CAT 2 marks</li>
+              <li>Monitor FAT performance</li>
+              <li>View subject-wise progress</li>
+              <li>Spot your weak subjects early</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal" id="cgpa">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>
+            </div>
+            <h3>CGPA &amp; GPA Calculator</h3>
+            <p>Know where you stand now and what you need next.</p>
+            <ul>
+              <li>Calculate semester GPA</li>
+              <li>Calculate cumulative CGPA</li>
+              <li>Track your academic goals</li>
+              <li>Estimate marks needed for target grades</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal" id="exams">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            </div>
+            <h3>Examination Management</h3>
+            <p>Plan CAT and FAT preparation around your exam calendar.</p>
+            <ul>
+              <li>Manage CAT and FAT schedules</li>
+              <li>Track upcoming examinations</li>
+              <li>Organise your revision plan</li>
+              <li>Monitor subject-wise preparation</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal" id="assignments">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            </div>
+            <h3>Assignment Management</h3>
+            <p>Never let a submission slip past its deadline again.</p>
+            <ul>
+              <li>Manage assignment deadlines</li>
+              <li>Track submission status</li>
+              <li>Organise academic activities</li>
+              <li>Monitor pending submissions</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            </div>
+            <h3>Student Dashboard</h3>
+            <p>One screen that shows the whole picture of your semester.</p>
+            <ul>
+              <li>Academic overview</li>
+              <li>Pending tasks and upcoming exams</li>
+              <li>CGPA summary</li>
+              <li>Subject-wise performance and assignment status</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Dashboard preview ================= -->
+    <section class="section" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Student dashboard</span>
+          <h2 id="dashboard-title">Your semester, at a glance</h2>
+          <p>A preview of the dashboard. Tick off tasks below to see your progress update.</p>
+        </div>
+
+        <div class="dashboard reveal">
+          <aside class="sidebar" aria-label="Dashboard navigation">
+            <a href="#top" class="logo" aria-label="StudySphere home">
+              <span class="logo__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c3 3 3 13 0 16"/></svg>
+              </span>
+              <span>Study<em style="color:var(--red);font-style:normal">Sphere</em></span>
+            </a>
+            <nav class="sidebar__nav">
+              <a href="#dashboard" class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+              <a href="#features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9l2 2 4-4"/></svg>Tasks <span class="count">6</span></a>
+              <a href="#features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg>Performance</a>
+              <a href="#cgpa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>CGPA Calc</a>
+              <a href="#exams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Exams <span class="count">3</span></a>
+              <a href="#assignments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Assignments <span class="count">2</span></a>
+            </nav>
+            <div class="sidebar__profile">
+              <span class="avatar" aria-hidden="true">S</span>
+              <div>
+                <strong>Sample Student</strong>
+                <small>B.Tech · Semester 5</small>
+              </div>
+            </div>
+          </aside>
+
+          <div class="dash-main">
+            <div class="dash-head">
+              <div>
+                <h3>Good morning</h3>
+                <p>Here's what needs your attention this week.</p>
+              </div>
+              <span class="pill pill--dark">Sample data</span>
+            </div>
+
+            <div class="dash-stats">
+              <div class="stat-card"><small>Current CGPA</small><b>8.72</b><span>Cumulative</span></div>
+              <div class="stat-card"><small>Semester GPA</small><b>8.90</b><span>Sem 5 so far</span></div>
+              <div class="stat-card"><small>Upcoming exams</small><b>3</b><span>Next in 6 days</span></div>
+              <div class="stat-card"><small>Pending work</small><b>8</b><span>6 tasks · 2 assignments</span></div>
+            </div>
+
+            <div class="dash-grid">
+              <div class="panel">
+                <h4>Subject-wise performance</h4>
+                <div class="bar-row">
+                  <div class="bar-row__label"><span>Data Structures</span><span>84%</span></div>
+                  <div class="bar"><span style="width:84%"></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-row__label"><span>Operating Systems</span><span>76%</span></div>
+                  <div class="bar"><span style="width:76%"></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-row__label"><span>Database Systems</span><span>68%</span></div>
+                  <div class="bar"><span class="is-red" style="width:68%"></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-row__label"><span>Discrete Mathematics</span><span>41%</span></div>
+                  <div class="bar"><span class="is-red" style="width:41%"></span></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h4>Today's tasks</h4>
+                <ul class="list" id="task-list">
+                  <li>
+                    <div class="task-left"><button class="check" type="button" aria-label="Mark Revise Unit 3 as done"></button><span class="task-title">Revise Unit 3 notes</span></div>
+                    <small>Today</small>
+                  </li>
+                  <li>
+                    <div class="task-left"><button class="check" type="button" aria-label="Mark Solve DBMS problem set as done"></button><span class="task-title">Solve DBMS problem set</span></div>
+                    <small>Tomorrow</small>
+                  </li>
+                  <li>
+                    <div class="task-left"><button class="check" type="button" aria-label="Mark Review lab report as done"></button><span class="task-title">Review lab report draft</span></div>
+                    <small>Fri</small>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="panel">
+                <h4>Upcoming exams <a href="#exams">View all</a></h4>
+                <ul class="list">
+                  <li><div><strong>CAT 2 · Operating Systems</strong><small>Sample schedule</small></div><span class="pill pill--red">In 9 days</span></li>
+                  <li><div><strong>FAT · Database Systems</strong><small>Sample schedule</small></div><span class="pill">In 6 weeks</span></li>
+                </ul>
+              </div>
+
+              <div class="panel">
+                <h4>Assignment status <a href="#assignments">View all</a></h4>
+                <ul class="list">
+                  <li><div><strong>DBMS normalisation report</strong><small>Due in 2 days</small></div><span class="pill pill--red">Pending</span></li>
+                  <li><div><strong>OS scheduling lab</strong><small>Submitted</small></div><span class="pill pill--dark">Done</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Stats band ================= -->
+    <section class="stats-band" aria-label="StudySphere highlights">
+      <div class="container stats-band__grid">
+        <div class="stats-band__item reveal">
+          <span class="big">CAT 1 · 2</span>
+          <p>Track every continuous assessment in one place</p>
+        </div>
+        <div class="stats-band__item reveal">
+          <span class="big">FAT</span>
+          <p>Monitor end-semester performance by subject</p>
+        </div>
+        <div class="stats-band__item reveal">
+          <span class="big">GPA → CGPA</span>
+          <p>Calculate your semester and cumulative results</p>
+        </div>
+        <div class="stats-band__item reveal">
+          <span class="big">0 missed</span>
+          <p>Stay ahead of every deadline and exam date</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Registration (Figma lead form, 3 fields only) ================= -->
+    <section class="section join" id="join" aria-labelledby="join-title">
+      <div class="container join__grid">
+        <div class="join__copy reveal">
+          <span class="eyebrow">Early access</span>
+          <h2 id="join-title">Be Among the First to Experience StudySphere</h2>
+          <p>Join the StudySphere community and take control of your academic journey.</p>
+          <ul class="join__perks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Free to join during early access</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Be the first to hear about new features</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Built around how college semesters actually run</li>
+          </ul>
+        </div>
+
+        <div class="form-card reveal">
+          <h3>Join StudySphere</h3>
+          <p>Enter your details and we'll get in touch.</p>
+
+          <form id="registration-form" novalidate>
+            <div class="field" data-field="name">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+              <div class="error" id="name-error">Please enter your name.</div>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@college.edu" autocomplete="email" required>
+              <div class="error" id="email-error">Please enter a valid email address.</div>
+            </div>
+
+            <div class="field" data-field="phone">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required>
+              <div class="error" id="phone-error">Please enter a valid phone number (10 to 15 digits).</div>
+            </div>
+
+            <button type="submit" class="btn btn--primary" id="submit-btn">Join StudySphere</button>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#top" class="logo" aria-label="StudySphere home">
+            <span class="logo__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c3 3 3 13 0 16"/></svg>
+            </span>
+            <span>Study<em style="color:var(--red);font-style:normal">Sphere</em></span>
+          </a>
+          <p>An all-in-one academic management platform for college students.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#cgpa">CGPA Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Modules</h4>
+          <ul>
+            <li><a href="#exams">Exam Management</a></li>
+            <li><a href="#assignments">Assignments</a></li>
+            <li><a href="#features">Performance Tracking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get started</h4>
+          <ul>
+            <li><a href="#join">Join StudySphere</a></li>
+            <li><a href="#join">Log in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="year">2026</span> StudySphere. All rights reserved.</span>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Config ---------- */
+      // Deployed Google Apps Script Web App URL (ends in /exec).
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6_Sq5_v5qQdIE0y6qH4umW8qmWsW7PdCY9KLGloVjkL2P8zKH4iHhac-aXz0S6IDE/exec";
+
+      /* ---------- Helpers ---------- */
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+      /* ---------- Footer year ---------- */
+      const yearEl = $('#year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      /* ---------- Sticky header shadow ---------- */
+      const header = $('.site-header');
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ---------- Mobile navigation ---------- */
+      const toggle = $('.nav__toggle');
+      const navLinks = $('#primary-nav');
+
+      function setMenu(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        navLinks.classList.toggle('is-open', open);
+      }
+
+      toggle.addEventListener('click', () => {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      $$('#primary-nav a').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setMenu(false);
+      });
+
+      /* ---------- Active nav link on scroll ---------- */
+      const sectionIds = ['features', 'dashboard', 'cgpa', 'exams', 'assignments'];
+      const navMap = new Map();
+      $$('[data-nav]').forEach((a) => navMap.set(a.getAttribute('href').slice(1), a));
+
+      if ('IntersectionObserver' in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              $$('[data-nav]').forEach((a) => a.classList.remove('is-active'));
+              const link = navMap.get(entry.target.id);
+              if (link) link.classList.add('is-active');
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) spy.observe(el);
+        });
+      }
+
+      /* ---------- Scroll reveal ---------- */
+      const revealEls = $$('.reveal');
+      if ('IntersectionObserver' in window) {
+        const reveal = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => reveal.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ---------- Interactive task checklist (dashboard preview) ---------- */
+      $$('#task-list .check').forEach((check) => {
+        check.addEventListener('click', () => {
+          const row = check.closest('li');
+          const done = check.classList.toggle('is-done');
+          row.classList.toggle('is-done', done);
+          check.setAttribute('aria-pressed', String(done));
+        });
+      });
+
+      /* ---------- Registration form ---------- */
+      const form = $('#registration-form');
+      const submitBtn = $('#submit-btn');
+      const statusBox = $('#form-status');
+
+      const fields = {
+        name: $('#name'),
+        email: $('#email'),
+        phone: $('#phone')
+      };
+
+      function isValidName(value) {
+        return value.trim().length >= 2;
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+      }
+
+      function isValidPhone(value) {
+        const digits = value.replace(/[\s\-()]/g, '');
+        return /^\+?\d{10,15}$/.test(digits);
+      }
+
+      function setFieldError(key, message) {
+        const wrapper = form.querySelector(`[data-field="${key}"]`);
+        const input = fields[key];
+        const errorEl = $('#' + key + '-error');
+        if (message) {
+          wrapper.classList.add('has-error');
+          input.classList.add('is-invalid');
+          input.setAttribute('aria-invalid', 'true');
+          if (errorEl) errorEl.textContent = message;
+        } else {
+          wrapper.classList.remove('has-error');
+          input.classList.remove('is-invalid');
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      function validateAll() {
+        const name = fields.name.value;
+        const email = fields.email.value;
+        const phone = fields.phone.value;
+
+        let valid = true;
+
+        if (!name.trim()) {
+          setFieldError('name', 'Please enter your name.');
+          valid = false;
+        } else if (!isValidName(name)) {
+          setFieldError('name', 'Name must be at least 2 characters.');
+          valid = false;
+        } else {
+          setFieldError('name', '');
+        }
+
+        if (!email.trim()) {
+          setFieldError('email', 'Please enter your email address.');
+          valid = false;
+        } else if (!isValidEmail(email)) {
+          setFieldError('email', 'Please enter a valid email address.');
+          valid = false;
+        } else {
+          setFieldError('email', '');
+        }
+
+        if (!phone.trim()) {
+          setFieldError('phone', 'Please enter your phone number.');
+          valid = false;
+        } else if (!isValidPhone(phone)) {
+          setFieldError('phone', 'Please enter a valid phone number (10 to 15 digits).');
+          valid = false;
+        } else {
+          setFieldError('phone', '');
+        }
+
+        return valid;
+      }
+
+      // Clear each field's error as the student corrects it.
+      Object.keys(fields).forEach((key) => {
+        fields[key].addEventListener('input', () => {
+          if (fields[key].classList.contains('is-invalid')) validateAll();
+        });
+      });
+
+      function showStatus(type, message) {
+        statusBox.className = 'form-status is-visible is-' + type;
+        statusBox.textContent = message;
+      }
+
+      function hideStatus() {
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+      }
+
+      function setSubmitting(isSubmitting) {
+        submitBtn.disabled = isSubmitting;
+        submitBtn.textContent = isSubmitting ? 'Joining…' : 'Join StudySphere';
+      }
+
+      function showSuccess() {
+        setSubmitting(false);
+        form.reset();
+        showStatus('success', 'Thank you for joining StudySphere! We have received your details.');
+      }
+
+      function showError() {
+        setSubmitting(false);
+        showStatus('error', 'Something went wrong while submitting. Please check your connection and try again.');
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        hideStatus();
+
+        if (!validateAll()) {
+          showStatus('error', 'Please correct the highlighted fields and try again.');
+          const firstInvalid = form.querySelector('.has-error input');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        const payload = {
+          name: fields.name.value.trim(),
+          email: fields.email.value.trim(),
+          phone: fields.phone.value.trim()
+        };
+
+        const params = new URLSearchParams(payload);
+        const url = SCRIPT_URL + "?" + params.toString();
+
+        setSubmitting(true);
+
+        fetch(url, {
+          method: "GET",
+          mode: "no-cors"
+        })
+          .then(() => showSuccess())
+          .catch(() => showError());
+      });
+    })();
+  </script>
+</body>
+</html>
