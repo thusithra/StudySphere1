@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | StudySphere</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: #151515;
+    padding: 38px;
+    border: 1px solid #333;
+    border-radius: 16px;
+    box-shadow: 0 0 35px rgba(220, 25, 40, 0.12);
+}
+
+.logo {
+    color: #ed2939;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #444;
+    border-radius: 7px;
+    background: #222;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ed2939;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 24px;
+    background: #ed2939;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c91d2c;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 18px;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.login {
+    text-align: center;
+    margin-top: 22px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+a {
+    color: #ed2939;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">StudySphere.</div>
+
+    <h2>Create Your Account</h2>
+
+    <p class="subtitle">
+        Start managing your academic journey smarter.
+    </p>
+
+    <form id="signupForm">
+
+        <label for="name">Full Name</label>
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Create a password"
+            minlength="6"
+            required
+        >
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your password"
+            minlength="6"
+            required
+        >
+
+        <button type="submit" id="signupButton">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="message" id="message" role="status"></div>
+
+    <p class="login">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+
+<script>
+const form = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const button = document.getElementById("signupButton");
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        message.style.color = "#ff5555";
+        message.textContent = "Passwords do not match.";
+        return;
+    }
+
+    if (!window.supabaseClient) {
+        message.style.color = "#ff5555";
+        message.textContent =
+            "Supabase connection not found. Check your configuration.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating Account...";
+    message.textContent = "";
+
+    try {
+
+        const { data, error } =
+            await window.supabaseClient.auth.signUp({
+
+                email: email,
+                password: password,
+
+                options: {
+                    data: {
+                        full_name: name
+                    },
+
+                    emailRedirectTo:
+                        window.location.origin + "/login.html"
+                }
+
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        message.style.color = "#4ade80";
+
+        if (data.session) {
+            message.textContent =
+                "Account created successfully! You can now log in.";
+        } else {
+            message.textContent =
+                "Account created! Please check your email and verify your account before logging in.";
+        }
+
+        form.reset();
+
+    } catch (error) {
+
+        message.style.color = "#ff5555";
+        message.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Create Account";
+
+    }
+
+});
+</script>
+
+</body>
+</html>
